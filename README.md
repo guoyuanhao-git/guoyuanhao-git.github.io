@@ -1,12 +1,12 @@
 # Yuanhao Guo · YH
 
-English-language academic website for Yuanhao Guo, designed around a personal photograph of sunrise at East Lake, Wuhan.
+Bilingual academic website for Yuanhao Guo, designed around a personal photograph of sunrise at East Lake, Wuhan.
 
 ## Maintain
 
-- Edit `index.html` for content and links. The interface is English; the personal motto remains Chinese.
+- Edit `index.html` for content and links. `data-en` and `data-zh` hold the two language versions.
 - Edit `style.css` for layout and typography.
-- `script.js` manages email copying and the footer year.
+- `script.js` manages language switching and the footer year.
 - Research directions are explicitly labeled as plans, not completed work.
 - The personal photo is used with the owner's authorization. University artwork identifies educational affiliations; respective institutions retain their rights.
 
