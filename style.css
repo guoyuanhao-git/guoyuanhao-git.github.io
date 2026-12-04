@@ -5,4 +5,4 @@
 
 .education-item .education-date{font-size:13px;line-height:1.5;letter-spacing:1.1px;font-variant-numeric:tabular-nums;color:#72766e;margin:0 0 9px}
 
-.research-row{grid-template-columns:minmax(240px,.9fr) minmax(0,1.4fr);align-items:start}.research-row>p{margin:0}@media(max-width:640px){.research-row{grid-template-columns:1fr;gap:4px}}
+.research-row{grid-template-columns:minmax(220px,.7fr) minmax(0,1.7fr);align-items:start}.research-row .research-tag{font-size:14px;line-height:1.6;letter-spacing:1.3px;margin:0;padding-top:3px}.research-row>div>p{margin:0}@media(max-width:640px){.research-row{grid-template-columns:1fr;gap:12px}.research-row .research-tag{padding-top:0}}
