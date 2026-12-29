@@ -1,5 +1,6 @@
 (() => {
   const toggle = document.querySelector('#language');
+  const emailAddress = button => document.getElementById(button.dataset.target).textContent.trim();
   function setLanguage(lang) {
     const zh = lang === 'zh';
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
@@ -7,7 +8,7 @@
     toggle.textContent = zh ? 'EN' : '中文';
     toggle.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
     document.querySelectorAll('.copy-email').forEach(button => {
-      button.setAttribute('aria-label', (zh ? '复制邮箱地址：' : 'Copy email address: ') + button.dataset.address);
+      button.setAttribute('aria-label', (zh ? '复制邮箱地址：' : 'Copy email address: ') + emailAddress(button));
     });
     document.querySelector('#copy-status').textContent = '';
     try { localStorage.setItem('yh-language', lang); } catch {}
@@ -17,11 +18,12 @@
   document.querySelectorAll('.copy-email').forEach(button => {
     button.addEventListener('click', async () => {
       const status = document.querySelector('#copy-status');
+      const address = emailAddress(button);
       button.disabled = true;
       try {
-        await navigator.clipboard.writeText(button.dataset.address);
+        await navigator.clipboard.writeText(address);
         const zh = document.documentElement.lang === 'zh-CN';
-        status.textContent = (zh ? '已复制：' : 'Copied: ') + button.dataset.address;
+        status.textContent = (zh ? '已复制：' : 'Copied: ') + address;
       } catch {
         const range = document.createRange();
         range.selectNodeContents(document.getElementById(button.dataset.target));
